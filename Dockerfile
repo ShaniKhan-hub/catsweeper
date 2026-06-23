@@ -48,4 +48,4 @@ COPY --from=builder /app/backend/target/catsweeper-backend-*.jar app.jar
 # via ${PORT:8080} — defaulting to 8080 locally, whatever Render provides in
 # production.
 EXPOSE 8080
-CMD ["java", "-jar", "app.jar"]
+CMD ["sh", "-c", "java -Dserver.port=${PORT:-8080} -jar app.jar"]
